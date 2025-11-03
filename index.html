@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi primera PWA</title>
+    
+    <link rel="manifest" href="./manifest.json">
+    
+    <meta name="theme-color" content="#2196f3">
+</head>
+<body>
+    <h1>Bienvenido a la mejor PWA</h1>
+    <p>Se puede instalar como aplicacion en tu celular👻💀</p>
+    
+    <button onclick="alert('Hola desde la PWA')">Click aqui</button>
+
+    <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="login.html">Iniciar Sesión</a></li>
+    </ul>
+
+    <script>
+        if ('serviceWorker' in navigator){
+            // El SW está en la misma carpeta, la ruta relativa es correcta.
+            navigator.serviceWorker.register('./sw.js')
+            .then(reg => console.log("Service Worker registrado"))
+            .catch(err => console.log("Error al registrar el Service Worker", err));
+        }
+    </script>
+</body>
+</html>
